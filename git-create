@@ -156,8 +156,27 @@ DOCKERIGNORE_TEMPLATE = """\
 *.key
 *.p12
 *.pfx
+*.jks
+*.keystore
+*.kdbx
+*.ppk
+*.p8
+*.mobileprovision
 id_rsa*
+id_dsa
+id_ecdsa
 id_ed25519*
+credentials.json
+credentials.yaml
+credentials.*
+secrets.*
+terraform.tfstate*
+*.tfvars
+*.sqlite
+*.sqlite3
+*.db
+*.ovpn
+.envrc
 .netrc
 .npmrc
 .pypirc
@@ -2186,6 +2205,16 @@ DOCKERIGNORE_REQUIRED = [
     (".venv/x", ".venv"),
     ("secret.pem", "*.pem"),
     ("secret.key", "*.key"),
+    ("credentials.json", "credentials.json"),
+    ("credentials.yaml", "credentials.*"),
+    ("terraform.tfstate", "terraform.tfstate*"),
+    ("secret.jks", "*.jks"),
+    ("secret.kdbx", "*.kdbx"),
+    ("id_dsa", "id_dsa"),
+    ("id_ecdsa", "id_ecdsa"),
+    ("secret.sqlite", "*.sqlite*"),
+    ("secret.db", "*.db"),
+    ("secret.ovpn", "*.ovpn"),
 ]
 
 
@@ -2783,7 +2812,13 @@ def build_project_report(
 
     if docker and dockerignore.exists():
         docker_text = read_text(dockerignore)
-        candidates = [".git/config", ".env", "node_modules/x", ".venv/x", "secret.pem", "secret.key"]
+        candidates = [
+            ".git/config", ".env", "node_modules/x", ".venv/x",
+            "secret.pem", "secret.key", "credentials.json",
+            "credentials.yaml", "terraform.tfstate", "secret.jks",
+            "secret.kdbx", "id_dsa", "id_ecdsa", "secret.sqlite",
+            "secret.db", "secret.ovpn",
+        ]
         missing_docker = [candidate for candidate in candidates if not dockerignore_covers(docker_text, candidate)]
         if missing_docker:
             ignore_rules.checks.append(

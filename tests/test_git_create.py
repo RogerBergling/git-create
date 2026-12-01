@@ -145,6 +145,11 @@ class GitCreateTests(unittest.TestCase):
         self.assertTrue(mod["is_sensitive_name"](".env"))
         self.assertFalse(mod["is_sensitive_name"](".env.example"))
         self.assertTrue(mod["dockerignore_covers"](".git\n.env\n*.pem\n", ".git/config"))
+        for candidate in ("credentials.json", "terraform.tfstate", "secret.jks", "id_ecdsa"):
+            self.assertTrue(
+                mod["dockerignore_covers"](mod["DOCKERIGNORE_TEMPLATE"], candidate),
+                candidate,
+            )
         self.assertIn("mit", mod["LICENSE_TEMPLATES"])
         self.assertIn("Managed by git-create", mod["PRE_COMMIT_HOOK"])
 
