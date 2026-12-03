@@ -1,3 +1,5 @@
+> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
+
 # git-create
 
 **Project facts (2026-11-25):** version **1.11.1**, build **20261103.1715** · single-file Python 3.9+ standard library · 14 unit tests + offline repository check · MIT licensed.
