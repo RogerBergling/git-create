@@ -1,6 +1,6 @@
-> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
-
 # git-create
+
+> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
 
 **Project facts (2026-11-25):** version **1.11.1**, build **20261103.1715** · single-file Python 3.9+ standard library · 14 unit tests + offline repository check · MIT licensed.
 
@@ -18,6 +18,27 @@ render. `git-create --version` prints the same build metadata.
 [![CI](https://github.com/RogerBergling/git-create/actions/workflows/ci.yml/badge.svg)](https://github.com/RogerBergling/git-create/actions/workflows/ci.yml)
 
 **New here? Start with the [Easy start](#easy-start).**
+
+<img src="docs/git-create.svg" alt="git-create icon" width="96" height="96">
+
+[![blog.bergling.net](https://img.shields.io/badge/blog-blog.bergling.net-21759b?logo=wordpress&logoColor=white)](https://blog.bergling.net)
+
+## Screenshots
+
+### Main menu and startup quick check
+
+<img src="docs/screenshots/main-menu.svg" alt="git-create startup quick check and main menu" width="900">
+
+### Full verification report
+
+<img src="docs/screenshots/verification.svg" alt="git-create verification report" width="900">
+
+### Branch management with command explanation
+
+<img src="docs/screenshots/branch-menu.svg" alt="git-create branch management menu and explanation" width="900">
+
+The screenshots are illustrative terminal renders of the actual menu and report
+layouts. Paths, account names, and results are examples.
 
 ## Easy start
 
@@ -133,23 +154,6 @@ Scan prompts can select multiple folders: after each selection, answer
 **Add another folder?** with `y` to pick another. Non-interactive terminals fall
 back to the plain text prompt, where multiple folders can be separated with
 commas.
-
-## Screenshots
-
-### Main menu and startup quick check
-
-<img src="docs/screenshots/main-menu.svg" alt="git-create startup quick check and main menu" width="900">
-
-### Full verification report
-
-<img src="docs/screenshots/verification.svg" alt="git-create verification report" width="900">
-
-### Branch management with command explanation
-
-<img src="docs/screenshots/branch-menu.svg" alt="git-create branch management menu and explanation" width="900">
-
-The screenshots are illustrative terminal renders of the actual menu and report
-layouts. Paths, account names, and results are examples.
 
 ## Why I built this app
 
